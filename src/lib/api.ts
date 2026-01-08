@@ -184,8 +184,10 @@ export async function sendMessageToBackend(
                 data.response_type !== 'recommendation' &&
                 data.response_type !== 'cart_action' &&
                 data.response_type !== 'cart_summary' &&
-                data.response_type !== 'order_placed')) {
-            throw new Error('Invalid response_type from backend');
+                data.response_type !== 'order_placed' &&
+                data.response_type !== 'image_generation')) {
+            console.error('Invalid response from backend:', data);
+            throw new Error(`Invalid response_type from backend: ${data.response_type || 'undefined'}`);
         }
 
         return data as BackendResponse;
